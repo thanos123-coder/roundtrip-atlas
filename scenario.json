@@ -1,0 +1,58 @@
+{
+  "title": "Keep codes as text",
+  "note": "Preserve 004 in the Sheet stage. Both changes to the code disappear, leaving just the removal of the empty note.",
+  "input": {
+    "stages": [
+      {
+        "step": 1,
+        "label": "Source"
+      },
+      {
+        "step": 2,
+        "label": "Sheet"
+      },
+      {
+        "step": 3,
+        "label": "Final"
+      }
+    ],
+    "cells": [
+      {
+        "step": 1,
+        "row": "42",
+        "field": "code",
+        "value": "004"
+      },
+      {
+        "step": 2,
+        "row": "42",
+        "field": "code",
+        "value": "004"
+      },
+      {
+        "step": 3,
+        "row": "42",
+        "field": "code",
+        "value": "004"
+      },
+      {
+        "step": 1,
+        "row": "42",
+        "field": "note",
+        "value": ""
+      }
+    ]
+  },
+  "table": "transitions",
+  "expected": [
+    {
+      "row": "42",
+      "field": "note",
+      "from": "Source",
+      "to": "Sheet",
+      "before": "",
+      "after": "(absent)",
+      "kind": "removed"
+    }
+  ]
+}

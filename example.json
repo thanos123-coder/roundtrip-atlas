@@ -1,0 +1,42 @@
+{
+  "stages": [
+    {
+      "step": 1,
+      "label": "Source"
+    },
+    {
+      "step": 2,
+      "label": "Sheet"
+    },
+    {
+      "step": 3,
+      "label": "Final"
+    }
+  ],
+  "cells": [
+    {
+      "step": 1,
+      "row": "42",
+      "field": "code",
+      "value": "004"
+    },
+    {
+      "step": 2,
+      "row": "42",
+      "field": "code",
+      "value": "4"
+    },
+    {
+      "step": 3,
+      "row": "42",
+      "field": "code",
+      "value": "004"
+    },
+    {
+      "step": 1,
+      "row": "42",
+      "field": "note",
+      "value": ""
+    }
+  ]
+}

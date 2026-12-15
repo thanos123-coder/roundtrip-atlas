@@ -1,0 +1,19 @@
+{
+  "name": "roundtrip-atlas",
+  "version": "0.2.0",
+  "description": "Locate the first destructive export in a sequence of spreadsheet and system transfers.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "roundtrip-atlas": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

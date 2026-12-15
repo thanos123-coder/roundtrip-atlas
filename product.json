@@ -1,0 +1,33 @@
+{
+  "name": "Roundtrip Atlas",
+  "slug": "roundtrip-atlas",
+  "job": "Locate the first destructive export in a sequence of spreadsheet and system transfers.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A support engineer needs to know which export removed the leading zero from code 004. Stage two writes 4 and stage three puts back 004, so a first-to-last comparison misses the incident.",
+  "tables": {
+    "stages": "step is a unique integer ordering the stages, label names each tool.",
+    "cells": "step links a stage, row and field form a stable coordinate and value is literal text, including an empty string."
+  },
+  "method": "Build a union of coordinates across all stages. Walk every coordinate in order, distinguishing absence from empty text. Record each boundary change and classify trimming, case, numeric representation, insertion, deletion and other edits. Compare the end with the beginning.",
+  "handoff": "Use the first-change list and complete transitions to isolate the responsible boundary. Repeat after changing a column type and verify that both lists shrink.",
+  "limits": "Coordinates must survive the round trip. A renamed identifier looks like removal and insertion. Numeric equivalence is a clue only.",
+  "checks": "004 becoming 4 is flagged even if later restored. A missing cell differs from a present empty value. Duplicate coordinates fail.",
+  "pilot": "Run a seeded spreadsheet transfer and measure how many planted intermediate edits an endpoint diff would miss.",
+  "review": {
+    "change": "Each recorded change now has a numeric stage boundary and explicit presence indicators.",
+    "guide": "Match the one-based transition number in boundaries with the detailed change to identify steps even when stage labels repeat.",
+    "test": "If every stage is called Export, the restored code still has changes at 1 to 2 and 2 to 3.",
+    "limit": "Stage order follows the supplied integer step numbers. The earliest stage remains the collision reference."
+  },
+  "upgrade": {
+    "table": "stageReview",
+    "title": "Find identifiers that collide in transit",
+    "guide": "Review each step for newly shared spellings. Open collisions for the original values and row IDs to check before using that field as a key. Each affected row is counted separately per field.",
+    "example": "If a second row has code 4 throughout, its value collides with 004 on Sheet even though Final restores the original.",
+    "change": "Added stage-by-stage impact counts and literal collisions against the earliest stage, including temporary ones.",
+    "limit": "A shared value is a candidate for review. The calculation requires stable row IDs and cannot infer key fields."
+  },
+  "tip": "Review numeric formatting changes on identifier fields. Dropping leading zeros can change an account code even when its decimal value stays equal."
+}
